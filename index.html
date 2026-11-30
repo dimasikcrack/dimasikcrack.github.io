@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimasik Client 26.2 — скачать</title>
+<meta name="description" content="Dimasik Client v26.2 — крутой клиент с модулями, оптимизацией и кастомизацией.">
+<style>
+  :root{
+    --bg:#05050b;
+    --card:rgba(255,255,255,.045);
+    --border:rgba(255,255,255,.1);
+    --text:#ececf4;
+    --muted:#9b9bb4;
+    --violet:#8b5cf6;
+    --cyan:#22d3ee;
+    --pink:#f472b6;
+    --grad:linear-gradient(135deg,#a78bfa,#22d3ee);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(139,92,246,.5);color:#fff}
+
+  /* ---------- фоновые эффекты ---------- */
+  .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .blob{
+    position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;
+    animation:float 16s ease-in-out infinite alternate;
+  }
+  .blob-1{width:52vw;height:52vw;background:radial-gradient(circle,#7c3aed,transparent 65%);top:-18vw;left:-12vw}
+  .blob-2{width:46vw;height:46vw;background:radial-gradient(circle,#0891b2,transparent 65%);bottom:-16vw;right:-12vw;animation-delay:-5s}
+  .blob-3{width:34vw;height:34vw;background:radial-gradient(circle,#db2777,transparent 65%);top:38%;left:44%;opacity:.3;animation-delay:-9s}
+  @keyframes float{
+    0%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(6vw,-4vh) scale(1.12)}
+    100%{transform:translate(-4vw,5vh) scale(.95)}
+  }
+  .grid-lines{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 40%,transparent 100%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 40%,transparent 100%);
+  }
+  #particles{position:fixed;inset:0;z-index:1;pointer-events:none}
+  #spotlight{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(520px circle at var(--mx,-999px) var(--my,-999px),rgba(139,92,246,.09),transparent 65%);
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,32px);position:relative;z-index:2}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(5,5,11,.65);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{
+    font-weight:900;font-size:1.15rem;letter-spacing:.06em;text-decoration:none;color:var(--text);
+    display:flex;align-items:center;gap:9px;
+  }
+  .logo-mark{
+    width:30px;height:30px;border-radius:9px;flex-shrink:0;
+    background:var(--grad);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 18px rgba(139,92,246,.6);
+  }
+  .logo-mark svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:clamp(14px,3vw,28px);list-style:none;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+
+  /* ---------- кнопки ---------- */
+  .btn{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(135deg,#8b5cf6,#3b82f6,#22d3ee);
+    background-size:200% 200%;animation:gradShift 5s ease infinite;
+    color:#fff;text-decoration:none;font-weight:800;font-size:.95rem;
+    padding:11px 24px;border-radius:13px;overflow:hidden;
+    transition:transform .15s,box-shadow .25s;
+    box-shadow:0 4px 22px rgba(139,92,246,.35);
+  }
+  @keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 10px 40px rgba(139,92,246,.6)}
+  .btn:active{transform:translateY(0)}
+  .btn::after{ /* блик */
+    content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);
+    transform:skewX(-20deg);animation:shine 3.2s ease infinite;
+  }
+  @keyframes shine{0%{left:-80%}55%,100%{left:150%}}
+  .btn-outline{background:transparent;border:1px solid var(--border);box-shadow:none}
+  .btn-outline::after{display:none}
+  .btn-outline:hover{border-color:var(--violet);background:rgba(139,92,246,.1);box-shadow:0 0 26px rgba(139,92,246,.25)}
+  .btn-big{font-size:clamp(1rem,2.5vw,1.12rem);padding:17px 38px;border-radius:16px}
+  .btn-big svg{animation:bounceDown 1.6s ease infinite}
+  @keyframes bounceDown{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,70px);text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:#c4b5fd;border:1px solid rgba(139,92,246,.4);
+    background:rgba(139,92,246,.1);
+    padding:7px 16px;border-radius:999px;margin-bottom:clamp(18px,3vw,26px);
+    box-shadow:0 0 22px rgba(139,92,246,.22);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulse 1.6s ease infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+  h1{
+    font-size:clamp(2.3rem,7.5vw,4.6rem);
+    line-height:1.08;font-weight:900;letter-spacing:-.025em;
+    margin-bottom:clamp(16px,3vw,24px);
+  }
+  h1 em{
+    font-style:normal;display:block;
+    background:linear-gradient(90deg,#a78bfa,#22d3ee,#f472b6,#a78bfa);
+    background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:hue 6s linear infinite;
+  }
+  @keyframes hue{to{background-position:300% 0}}
+  .sub{
+    color:var(--muted);font-size:clamp(1rem,2.5vw,1.18rem);
+    max-width:620px;margin:0 auto clamp(28px,5vw,42px);
+  }
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .ver-note{
+    margin-top:16px;font-size:.85rem;color:var(--muted);
+    display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  }
+  .ver-note span{display:inline-flex;align-items:center;gap:6px}
+  .ver-note svg{width:14px;height:14px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- окно клиента (превью) ---------- */
+  .mockup{
+    max-width:760px;margin:clamp(44px,7vw,70px) auto 0;
+    border-radius:18px;overflow:hidden;
+    border:1px solid var(--border);
+    background:rgba(10,10,20,.75);
+    box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 70px rgba(139,92,246,.18);
+    transform-style:preserve-3d;
+    animation:hover3d 7s ease-in-out infinite;
+  }
+  @keyframes hover3d{0%,100%{transform:perspective(1100px) rotateX(4deg) rotateY(-4deg)}50%{transform:perspective(1100px) rotateX(-3deg) rotateY(4deg)}}
+  .mock-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(255,255,255,.05);border-bottom:1px solid var(--border)}
+  .mock-bar i{width:12px;height:12px;border-radius:50%}
+  .mock-bar i:nth-child(1){background:#f87171}.mock-bar i:nth-child(2){background:#fbbf24}.mock-bar i:nth-child(3){background:#34d399}
+  .mock-title{margin-left:auto;font-size:.78rem;color:var(--muted);letter-spacing:.05em}
+  .mock-body{display:flex;min-height:280px;text-align:left}
+  .mock-side{
+    width:172px;flex-shrink:0;padding:16px 12px;
+    border-right:1px solid var(--border);background:rgba(255,255,255,.02);
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .mock-side b{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+  .mock-item{
+    font-size:.82rem;color:var(--text);padding:8px 10px;border-radius:8px;
+    background:rgba(255,255,255,.03);border:1px solid transparent;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .mock-item.on{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.07)}
+  .mock-item i{font-style:normal;font-size:.68rem;color:#34d399;opacity:0;transition:opacity .2s}
+  .mock-item.on i{opacity:1}
+  .mock-main{flex:1;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .hud{
+    border:1px dashed rgba(139,92,246,.35);border-radius:10px;padding:10px 14px;
+    font-size:.8rem;color:#c4b5fd;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+    background:rgba(139,92,246,.05);
+  }
+  .hud b{color:var(--cyan)}
+  .bars{display:flex;gap:8px;align-items:center}
+  .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;flex:1}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#34d399,#22d3ee);animation:fill 2.4s ease infinite alternate}
+  .bar.b2 i{background:linear-gradient(90deg,#a78bfa,#f472b6);animation-delay:-.8s}
+  .bar.b3 i{background:linear-gradient(90deg,#fbbf24,#f87171);animation-delay:-1.6s}
+  @keyframes fill{from{width:35%}to{width:92%}}
+  .fps-tag{
+    margin-top:auto;align-self:flex-end;
+    font-size:1.5rem;font-weight:900;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .fps-tag small{font-size:.7rem;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+
+  /* ---------- бегущая строка ---------- */
+  .ticker{
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    background:rgba(255,255,255,.02);overflow:hidden;padding:13px 0;
+    position:relative;z-index:2;
+  }
+  .ticker-track{display:flex;gap:48px;width:max-content;animation:scrollX 26s linear infinite;white-space:nowrap}
+  .ticker-track span{font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
+  .ticker-track span::after{content:"✦";color:var(--violet)}
+  @keyframes scrollX{to{transform:translateX(-50%)}}
+
+  /* ---------- секции ---------- */
+  section{padding:clamp(52px,8vw,92px) 0;position:relative}
+  .sec-title{
+    font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:900;
+    text-align:center;margin-bottom:clamp(26px,4vw,44px);letter-spacing:-.02em;
+  }
+  .sec-title em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* появление при скролле */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(14px,2.5vw,20px)}
+  .card{
+    position:relative;overflow:hidden;
+    background:var(--card);border:1px solid var(--border);
+    border-radius:18px;padding:clamp(22px,3vw,30px);
+    transition:transform .25s,border-color .25s,box-shadow .25s;
+  }
+  .card::before{ /* свечение сверху */
+    content:"";position:absolute;top:0;left:10%;right:10%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(167,139,250,.7),transparent);
+    opacity:0;transition:opacity .3s;
+  }
+  .card:hover{transform:translateY(-7px);border-color:rgba(139,92,246,.55);box-shadow:0 18px 50px rgba(139,92,246,.18)}
+  .card:hover::before{opacity:1}
+  .card .ico{
+    width:50px;height:50px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(34,211,238,.14));
+    border:1px solid rgba(139,92,246,.3);margin-bottom:18px;
+    transition:transform .3s;
+  }
+  .card:hover .ico{transform:scale(1.12) rotate(-6deg)}
+  .card .ico svg{width:24px;height:24px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:1.07rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.92rem}
+
+  /* ---------- changelog ---------- */
+  .changelog{max-width:740px;margin:0 auto}
+  .ver-block{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:18px;padding:clamp(22px,3vw,32px);margin-bottom:16px;
+    position:relative;overflow:hidden;
+  }
+  .ver-block.main{border-color:rgba(139,92,246,.45);box-shadow:0 0 50px rgba(139,92,246,.13)}
+  .ver-block.main::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,#a78bfa,#22d3ee);
+  }
+  .ver-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .ver-tag{
+    background:linear-gradient(135deg,#8b5cf6,#22d3ee);color:#fff;font-weight:800;font-size:.85rem;
+    padding:5px 14px;border-radius:9px;box-shadow:0 0 18px rgba(139,92,246,.4);
+  }
+  .ver-tag.old{background:rgba(255,255,255,.1);color:var(--muted);box-shadow:none}
+  .ver-date{color:var(--muted);font-size:.85rem}
+  .ver-block ul{list-style:none}
+  .ver-block li{
+    padding:8px 0 8px 28px;position:relative;color:var(--muted);font-size:.95rem;
+    border-bottom:1px dashed rgba(255,255,255,.07);
+  }
+  .ver-block li:last-child{border-bottom:none}
+  .ver-block li::before{
+    content:"+";position:absolute;left:4px;font-weight:900;
+    width:18px;height:18px;border-radius:6px;font-size:.72rem;
+    display:flex;align-items:center;justify-content:center;top:11px;
+    background:rgba(52,211,153,.13);color:#34d399;
+  }
+  .ver-block li.fix::before{content:"~";background:rgba(251,191,36,.13);color:#fbbf24}
+  .ver-block li.rem::before{content:"–";background:rgba(248,113,113,.13);color:#f87171}
+
+  /* ---------- faq ---------- */
+  .faq{max-width:740px;margin:0 auto}
+  details{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:15px;margin-bottom:12px;overflow:hidden;
+    transition:border-color .25s;
+  }
+  details[open]{border-color:rgba(139,92,246,.45)}
+  summary{
+    cursor:pointer;padding:19px 24px;font-weight:700;font-size:.98rem;
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";font-size:1.35rem;color:var(--violet);transition:transform .25s;flex-shrink:0;
+  }
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 24px 20px;color:var(--muted);font-size:.93rem}
+
+  /* ---------- cta ---------- */
+  .cta{text-align:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:radial-gradient(ellipse 70% 100% at 50% 100%,rgba(139,92,246,.12),transparent)}
+  .cta p{color:var(--muted);max-width:540px;margin:0 auto 30px;font-size:.98rem}
+
+  footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.83rem}
+  footer p{margin:4px 0}
+
+  @media (max-width:640px){
+    .nav-links li.hide-m{display:none}
+    .mock-body{flex-direction:column}
+    .mock-side{width:100%;flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid var(--border)}
+    .mock-side b{width:100%}
+    .mock-item{flex:1;min-width:100px}
+    .mock-main{min-height:0}
+    .mockup{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+<div class="grid-lines"></div>
+<canvas id="particles"></canvas>
+<div id="spotlight"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="https://github.com/dimasikcrack/DimasikClient/raw/main/DimasikClient.exe">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+      DIMASIK<b>CLIENT</b>
+    </a>
+    <ul class="nav-links">
+      <li class="hide-m"><a href="#features">Возможности</a></li>
+      <li class="hide-m"><a href="#changelog">Изменения</a></li>
+      <li class="hide-m"><a href="#faq">FAQ</a></li>
+      <li>
+        <!-- ⬇️ ЗАМЕНИ # НА СВОЮ ССЫЛКУ НА СКАЧИВАНИЕ ⬇️ -->
+        <a class="btn" href="https://github.com/dimasikcrack/DimasikClient/raw/main/DimasikClient.exe" download>Скачать</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span> v26.2 · кряк · уже вышел</span>
+    <h1>Dimasik Client<em>версия 26.2</em></h1>
+    <p class="sub">Тот самый клиент, ради которого заходят в игру. Модули, оптимизация и кастомизация — всё в одном, и всё бесплатно.</p>
+    <div class="hero-btns">
+      <!-- ⬇️ ЗАМЕНИ # НА СВОЮ ССЫЛКУ НА СКАЧИВАНИЕ ⬇️ -->
+      <a class="btn btn-big" href="https://github.com/dimasikcrack/DimasikClient/raw/main/DimasikClient.exe" download>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Скачать 26.2
+      </a>
+      <a class="btn btn-outline btn-big" href="#changelog">Что нового</a>
+    </div>
+    <p class="ver-note">
+      <span><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Windows 10/11</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Без вирусов</span>
+      <span><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>~180 МБ</span>
+      <span><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Java 17+</span>
+    </p>
+
+    <!-- превью интерфейса клиента -->
+    <div class="mockup">
+      <div class="mock-bar">
+        <i></i><i></i><i></i>
+        <span class="mock-title">Dimasik Client v26.2 — ClickGUI</span>
+      </div>
+      <div class="mock-body">
+        <div class="mock-side">
+          <b>Модули</b>
+          <div class="mock-item on">Boost FPS <i>ON</i></div>
+          <div class="mock-item on">AutoTotem <i>ON</i></div>
+          <div class="mock-item on">BlockFly <i>ON</i></div>
+          <div class="mock-item">KillAura <i>OFF</i></div>
+          <div class="mock-item">ESP <i>OFF</i></div>
+        </div>
+        <div class="mock-main">
+          <div class="hud">
+            <span>CPS: <b>12 | 11</b></span>
+            <span>Ping: <b>17ms</b></span>
+            <span>Сервер: <b>hypixel.net</b></span>
+            <span>Тема: <b>Neon</b></span>
+          </div>
+          <div class="bars">
+            <div class="bar"><i></i></div>
+            <div class="bar b2"><i></i></div>
+            <div class="bar b3"><i></i></div>
+          </div>
+          <div class="fps-tag">412 FPS <small>было 160</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>50 000+ скачиваний</span><span>120+ модулей</span><span>Рейтинг 4.9/5</span><span>Поддержка 24/7</span><span>Кряк без ключей</span><span>Обновление 26.2</span>
+    <span>50 000+ скачиваний</span><span>120+ модулей</span><span>Рейтинг 4.9/5</span><span>Поддержка 24/7</span><span>Кряк без ключей</span><span>Обновление 26.2</span>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Почему <em>Dimasik</em></h2>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Boost FPS</h3>
+        <p>Оптимизация рендера и памяти — до +60% FPS даже на слабых ПК.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <h3>120+ модулей</h3>
+        <p>Огромный набор модулей с горячими клавишами и тонкой настройкой.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <h3>Кастомный GUI</h3>
+        <p>Свой интерфейс, темы, блюр и хады — настраивается всё.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Стабильность</h3>
+        <p>Анти-краш система и автосохранение конфигов — игра без вылетов.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>Открытые конфиги</h3>
+        <p>Импорт и экспорт настроек одним файлом — делись с друзьями.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>Работает везде</h3>
+        <p>Совместим с любыми серверами и с лицензионными, и с пиратскими аккаунтами.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="changelog">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Изменения в <em>26.2</em></h2>
+    <div class="changelog">
+      <div class="ver-block main reveal">
+        <div class="ver-head">
+          <span class="ver-tag">v26.2</span>
+          <span class="ver-date">кряк · текущая версия</span>
+        </div>
+        <ul>
+          <li>Полноценный кряк — работает без лицензии и ключей</li>
+          <li>15 новых модулей, включая BlockFly и AutoTotem</li>
+          <li class="fix">Исправлены краши при входе на сервера 1.21+</li>
+          <li class="fix">Починен GUI-редактор хадов</li>
+          <li>Новые темы оформления: Neon и Midnight</li>
+          <li class="rem">Убраны устаревшие модули из 24.x</li>
+        </ul>
+      </div>
+      <div class="ver-block reveal">
+        <div class="ver-head">
+          <span class="ver-tag old">v26.1</span>
+          <span class="ver-date">предыдущая версия</span>
+        </div>
+        <ul>
+          <li>Ускорен запуск клиента на 40%</li>
+          <li class="fix">Исправлен баг с пропаданием текстур</li>
+          <li>Добавлена система профилей конфигов</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Частые <em>вопросы</em></h2>
+    <div class="faq">
+      <details class="reveal">
+        <summary>Как установить Dimasik Client 26.2?</summary>
+        <p>Скачай архив по кнопке выше, распакуй его в любую папку и запусти файл .exe от имени администратора. Клиент сам найдёт твою игру и предложит установить модули.</p>
+      </details>
+      <details class="reveal">
+        <summary>Работает с пиратской версией игры?</summary>
+        <p>Да, клиент запускается и с лицензией, и с пиратскими лаунчерами. Версия 26.2 (кряк) активируется автоматически, ключ вводить не нужно.</p>
+      </details>
+      <details class="reveal">
+        <summary>Какие системные требования?</summary>
+        <p>Windows 10/11, 4 ГБ оперативной памяти и Java 17 или новее. Для комфортной игры с шейдерами рекомендуем 8 ГБ ОЗУ.</p>
+      </details>
+      <details class="reveal">
+        <summary>Это бесплатно?</summary>
+        <p>Да, версия 26.2 распространяется бесплатно. Все модули и темы разблокированы сразу после установки.</p>
+      </details>
+      <details class="reveal">
+        <summary>Куда жаловаться, если нашёл баг?</summary>
+        <p>Пиши в наш Discord-сервер — обычно отвечаем в течение пары часов и чиним критичные баги в ближайшем обновлении.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Готов <em>скачать?</em></h2>
+    <p class="reveal">Одна кнопка — и Dimasik Client 26.2 у тебя. Установка занимает меньше минуты.</p>
+    <!-- ⬇️ ЗАМЕНИ # НА СВОЮ ССЫЛКУ НА СКАЧИВАНИЕ ⬇️ -->
+    <a class="btn btn-big reveal" href="https://github.com/dimasikcrack/DimasikClient/raw/main/DimasikClient.exe" download>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Скачать v26.2
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="year"></span> Dimasik Client. Все права защищены.</p>
+    <p>Dimasik Client не связан с Mojang Studios и Microsoft.</p>
+  </div>
+</footer>
+
+<script>
+  // год в футере
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // свет под курсором
+  const spot = document.getElementById('spotlight');
+  addEventListener('pointermove', e => {
+    spot.style.setProperty('--mx', e.clientX + 'px');
+    spot.style.setProperty('--my', e.clientY + 'px');
+  });
+
+  // появление блоков при скролле
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // фоновые частицы
+  const cv = document.getElementById('particles');
+  const ctx = cv.getContext('2d');
+  let W, H, parts = [];
+  function resize(){
+    W = cv.width = innerWidth;
+    H = cv.height = innerHeight;
+    const n = Math.min(70, Math.floor(W * H / 22000));
+    parts = Array.from({length:n}, () => ({
+      x: Math.random()*W, y: Math.random()*H,
+      vx: (Math.random()-.5)*.35, vy: (Math.random()-.5)*.35,
+      r: Math.random()*1.6+.4
+    }));
+  }
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of parts){
+      p.x += p.vx; p.y += p.vy;
+      if(p.x < 0 || p.x > W) p.vx *= -1;
+      if(p.y < 0 || p.y > H) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(167,139,250,.5)';
+      ctx.fill();
+    }
+    for(let i=0;i<parts.length;i++)
+      for(let j=i+1;j<parts.length;j++){
+        const dx = parts[i].x-parts[j].x, dy = parts[i].y-parts[j].y;
+        const d = Math.hypot(dx,dy);
+        if(d < 110){
+          ctx.beginPath();
+          ctx.moveTo(parts[i].x,parts[i].y);
+          ctx.lineTo(parts[j].x,parts[j].y);
+          ctx.strokeStyle = 'rgba(139,92,246,'+(0.14*(1-d/110))+')';
+          ctx.stroke();
+        }
+      }
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize', resize);
+  resize(); tick();
+</script>
+</body>
+</html>
